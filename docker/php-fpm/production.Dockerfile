@@ -10,7 +10,7 @@ RUN composer install \
     --no-scripts \
     --optimize-autoloader
 
-FROM php:8.5.12-fpm
+FROM php:8.5.13-fpm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libonig-dev libpq-dev libxml2-dev libzip-dev \
@@ -21,6 +21,7 @@ RUN apt-get update \
 
 WORKDIR /var/www
 
+COPY docker/config/php-fpm/php.ini /usr/local/etc/php/conf.d/zz-milog.ini
 COPY . ./
 COPY --from=vendor /app/vendor ./vendor
 COPY docker/php-fpm/production-entrypoint.sh /usr/local/bin/milog-production-entrypoint

@@ -6,6 +6,18 @@ use PHPUnit\Framework\TestCase;
 
 class ProductionInfrastructureTest extends TestCase
 {
+    public function testRuntimeIncludesNovemberSecurityFixes()
+    {
+        $this->assertTrue(
+            version_compare(PHP_VERSION, '8.5.13', '>='),
+            'Rebuild the PHP image with the November 19, 2026 security release.'
+        );
+        $this->assertFalse(
+            filter_var(ini_get('session.upload_progress.enabled'), FILTER_VALIDATE_BOOLEAN),
+            'PHP native session upload progress must remain disabled.'
+        );
+    }
+
     /**
      * Test the local TLS certificate meets current Nginx security requirements.
      *

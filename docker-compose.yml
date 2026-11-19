@@ -23,7 +23,7 @@ services:
     build:
       context: .
       dockerfile: docker/php-fpm/Dockerfile
-    image: milog-php-fpm:8.5.12
+    image: milog-php-fpm:8.5.13
     container_name: "milog-phpfpm"
     depends_on:
       milog-postgres:
@@ -32,7 +32,7 @@ services:
         condition: service_started
     volumes:
       - "./:/var/www/"
-      - "./docker/config/php-fpm/php.ini:/usr/local/etc/php/php.ini"
+      - "./docker/config/php-fpm/php.ini:/usr/local/etc/php/conf.d/zz-milog.ini"
     environment:
       DB_CONNECTION: pgsql
       DB_HOST: milog-postgres

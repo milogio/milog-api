@@ -9,7 +9,7 @@ The current project focus is the public `v1` API:
 
 This API uses:
 
-- PHP 8.5.12
+- PHP 8.5.13
 - Laravel 13
 - PostgreSQL
 - Redis
