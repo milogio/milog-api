@@ -9,8 +9,8 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "guzzlehttp/guzzle": "^7.0.1",
-        "laravel/framework": "^13.0",
+        "guzzlehttp/guzzle": "^7.17.4",
+        "laravel/framework": "^13.46.0",
         "laravel/legacy-factories": "^1.1",
         "laravel/passport": "^13.0",
         "laravel/tinker": "^3.0",

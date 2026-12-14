@@ -76,6 +76,11 @@ open the MailHog inbox and inspect the verification link. Its destination uses
 If running Laravel directly on the host instead of in Compose, set
 `MAIL_HOST=127.0.0.1` and `MAIL_PORT=1025` in the host process environment.
 
+The Blade pages use checked-in CSS and JavaScript. After editing assets in
+`resources/js` or `resources/sass`, run `npm ci` and `npm run production` to
+rebuild them. During development, `npm run watch` rebuilds on edits. Refresh
+the page to load the rebuilt files.
+
 ## Provision a Tenant API Key
 
 Create a tenant and issue a public API key:
