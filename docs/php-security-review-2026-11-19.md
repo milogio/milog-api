@@ -74,8 +74,11 @@ curl -fsS -H 'Host: api.milog.ca' http://127.0.0.1:8080/ready
 
 These PHP inspection commands do not need application secrets. No database
 migration or signing-key change is required by this patch. Existing running
-containers remain on their old runtime until replaced. Production has not
-been deployed as part of this review.
+containers remain on their old runtime until replaced.
+
+Follow-up: Chris reports that the patched images from **Publish API images**
+were successfully deployed to production. The deployed digests and live
+runtime checks have not been independently verified in this editing session.
 
 ## Sources
 
