@@ -52,9 +52,9 @@ pair are generated for the disposable test checkout. The fresh runner needs
    must permit this repository to create private container packages. The
    publishing job requests `packages: write`; no publishing PAT is required.
 4. Wait for both the test and publishing jobs to succeed. Under the run's
-   **Summary**, copy `MILOG_PHP_IMAGE` and `MILOG_NGINX_IMAGE` into the API VM's
-   `/opt/milog-api/docker/production.env`. Use the pair from one successful
-   run, never a partial pair from a failed run.
+   **Summary**, copy the `MILOG_PHP_IMAGE` and `MILOG_NGINX_IMAGE` assignments
+   from the same successful run. Use them for [routine releases](#deploy-a-published-release)
+   or put them in `/opt/milog-api/docker/production.env` for the first start.
 5. Verify both packages are private under the organization **Packages** page.
    New GHCR packages default to private. They are associated with this source
    repository. Ensure the account behind each server pull token has read
@@ -103,6 +103,40 @@ and restrict access to its owner. It is excluded from Git and Docker build
 contexts. Do not paste its contents into tickets, logs, or `docker compose
 config` output. Provide production values through a protected deployment
 environment where possible.
+
+## Deploy a published release
+
+Use the deployment script from your workstation after [first start](#first-start).
+The SSH account needs noninteractive `sudo` for the rollout. The script uses
+`~/.ssh/milog-prod-admin-2026`. The server needs the production Compose file and
+a working GHCR login for `sudo docker`. Confirm that the current database schema
+works with both the new image pair and the pair currently configured on the VM.
+
+Before the first connection from your workstation, get the SSH host fingerprint
+from the hosting provider's VM console.
+
+```sh
+sudo ssh-keygen -E sha256 -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+Run the deployment from a terminal. When SSH prompts for an unknown host key,
+paste the verified `SHA256:...` fingerprint from the VM console. SSH saves the
+matching host key in `known_hosts` and rejects changed host keys on later runs.
+
+Replace `SSH_USER` with the server login and copy the full assignment lines from
+the same successful workflow summary as the last two arguments.
+
+```sh
+scripts/deploy-production.sh SSH_USER \
+  MILOG_PHP_IMAGE=ghcr.io/milogio/milog-api-php@sha256:PHP_DIGEST \
+  MILOG_NGINX_IMAGE=ghcr.io/milogio/milog-api-nginx@sha256:NGINX_DIGEST
+```
+
+The script pulls both images before starting the rollout. It updates the `api`
+and `nginx` services, waits for Compose health checks and the VM's local `/ready`
+endpoint, then saves the two pins. If rollout fails, it applies the previously
+configured image pair and reports whether that pair passes readiness. Check
+public access with `curl -fsS https://api.milog.ca/health` afterwards.
 
 ## First start
 

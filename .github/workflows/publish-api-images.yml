@@ -127,7 +127,7 @@ jobs:
             echo "Commit: ${GITHUB_SHA}"
             echo "Release tag: ${RELEASE_TAG}"
             echo
-            echo 'Copy these two lines into /opt/milog-api/docker/production.env:'
+            echo 'Use both assignments below as arguments to `scripts/deploy-production.sh SSH_USER` from your workstation.'
             echo '```ini'
             echo "MILOG_PHP_IMAGE=${PHP_IMAGE}@${PHP_DIGEST}"
             echo "MILOG_NGINX_IMAGE=${NGINX_IMAGE}@${NGINX_DIGEST}"

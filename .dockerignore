@@ -1,6 +1,7 @@
 .env
 .env.*
 docker/production.env
+docker/production.env.deploy.*
 !.env.example
 .git
 .phpunit.cache
